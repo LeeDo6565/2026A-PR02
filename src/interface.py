@@ -282,11 +282,11 @@ class Application:
             valeurs = self._lire_saisies()
             # Essaie de lire et de valider tous les champs
         except DonneeInvalideError as erreur:
-            # Si une saisie est invalide...
+            # Si une saisie est invalide
             messagebox.showerror("Saisie invalide", str(erreur))
-            # ...ouvre une fenêtre d'erreur avec un message clair (jamais de traceback)
+            #ouvre une fenêtre d'erreur avec un message clair (jamais de traceback)
             return
-            # ...et s'arrête là : pas de prédiction
+            #et s'arrête là : pas de prédiction
         note = self._predire(valeurs)
         # Tout est valide : appelle le modèle
         self._texte_resultat.set(f"Note estimée : {note:.1f} / 10")
@@ -309,7 +309,7 @@ class Application:
         elif note <= moyenne - 0.3:
             position = "sous la moyenne des films"
         else:
-            position = "proche de la moyenne des films"
+            position = "proche de la moyenne des films" 
         phrase = f"Le public donnerait environ {note:.1f}/10 à ce film, {position} ({moyenne:.1f})."
         if self._marge is not None:
             phrase += (f"\nEn moyenne, l'estimation se trompe d'environ ± {self._marge:.1f} point.")
